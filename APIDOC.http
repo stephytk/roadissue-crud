@@ -1,0 +1,143 @@
+#api call for create user
+###
+POST http://127.0.0.1:8000/signup/
+Content-Type: application/json
+
+{
+    "username":"anu",
+    "email":"anu@gmail.com",
+    "password":"anu@123",
+    "phone":"9445234425"
+}
+
+#api call for list users
+###
+GET http://127.0.0.1:8000/users/
+Accept: application/json
+
+
+#api call for create road issue
+###
+POST http://127.0.0.1:8000/issues/
+Content-Type: application/json
+Authorization: Token 27ef5a668db9b0e9f957698bfdd6daef5b3e5e47
+
+{
+    "title":"Pothole",
+    "description":"crack formed on the road surface",
+    "issue_type":"pothole",
+    "location":"calicut"
+
+
+}
+
+#api call for listing issues
+###
+GET http://127.0.0.1:8000/issues/
+Accept: application/json
+Authorization:Token d114eda565a2dccbbd698bf14a8dd3175ee48ac4
+
+
+
+#api call for listing road issues
+###
+GET http://127.0.0.1:8000/issues/6/
+Accept: application/json
+Authorization:Token 462b8365b5d806b157daf9fbcb04af0101c7892c 
+
+
+
+
+#api call for update road issue
+###
+PUT http://127.0.0.1:8000/issues/6/
+Content-Type: application/json
+Authorization: Token 27ef5a668db9b0e9f957698bfdd6daef5b3e5e47
+
+{
+    "title": "Pothole",
+    "description":"it is big crack formed on the road surface",
+    "issue_type": "pothole",
+    "location": "kozhikode"
+    
+
+}
+
+    
+
+#api call for delete issue
+###
+DELETE http://127.0.0.1:8000/issues/1/
+Accept: application/json
+Authorization:Basic meera:meera@123
+
+
+#api call for fetching token
+###
+POST http://127.0.0.1:8000/token/
+Content-Type: application/json
+
+{
+    "username":"anu",
+    "password":"anu@123"
+}
+
+
+#api call for create comment
+###
+POST http://127.0.0.1:8000/issues/2/comments/
+Content-Type: application/json
+Authorization: Token 462b8365b5d806b157daf9fbcb04af0101c7892c
+
+{
+    "message":"Plastic waste blocking drainage"
+}
+
+
+#api call for list comments
+###
+GET http://127.0.0.1:8000/issues/comments/
+Accept: application/json
+Authorization: Token 27ef5a668db9b0e9f957698bfdd6daef5b3e5e47
+
+#api call for fetching one comment
+###
+GET http://127.0.0.1:8000/issues/comments/6/
+Accept: application/json
+Authorization:Token 462b8365b5d806b157daf9fbcb04af0101c7892c 
+
+
+#api call for updated comment
+###
+PUT  http://127.0.0.1:8000/issues/comments/6/
+Content-Type: application/json
+Authorization: Token 462b8365b5d806b157daf9fbcb04af0101c7892c 
+
+
+{
+  "id": 6,
+  "user": "django",
+  "issue": "huge Waste dump",
+  "message": "Plastic waste blocking drainage problem",
+  "created_at": "2026-05-12T05:49:12.382146Z"
+}
+
+#api call for delete comment
+###
+DELETE  http://127.0.0.1:8000/issues/comments/4/
+Accept: application/json
+Authorization: Token d114eda565a2dccbbd698bf14a8dd3175ee48ac4
+
+
+#api call for react
+###
+POST http://127.0.0.1:8000/issues/2/like/
+Content-Type: application/json
+Authorization: Token 462b8365b5d806b157daf9fbcb04af0101c7892c 
+
+
+
+
+
+
+
